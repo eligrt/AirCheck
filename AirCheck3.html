@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirCheck · v3.01.025 · built by eligrt
+     AirCheck · v3.01.026 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -35,7 +35,8 @@ if(force){['aircheck_rd_v1'].forEach(function(n){r.call(localStorage,P+n);});try
 <script>
 /* Single source of truth for app identity. Footers, share texts, exports and Firebase appVersion all read these. */
 const APP_NAME='AirCheck';
-const APP_VERSION='v3.01.025';
+const APP_VERSION='v3.01.026';
+/* v3.01.026: progress bar plane preview while ticking a skipped item now goes straight to the next skipped item instead of flashing to the last completed one */
 /* v3.01.025: unselecting a whole phase (hold on the phase name) now makes its items plain open items, not skipped, so the phase is redone from its first item and the phase-completed card appears only after the last one */
 /* v3.01.024: checklist screen only: footer removed; the navy banner shows 'built by eligrt · version' under the name (always English) and tapping the app icon reloads. Settings keeps its Reload row. */
 /* v3.01.023: four new default items (HE-051..054, EN-051..054); glowing New tag on the card and in the list for items the pilot has not ticked or skipped yet */
@@ -3138,7 +3139,16 @@ const tickMode = this.props.tickMode ?? 'byView';
 const holdMs = ac3HoldMs();
 const poh = (this.props.doneStyle ?? 'poh') === 'poh';
 const pDone = { ...st.done }; let curP = st.cur;
-if (st.stampOn && st.view === 'card') { pDone[it.id] = true; const nP = this.nextOpen(st.cur, pDone, st.skipped); if (nP >= 0 && nP !== st.cur) curP = nP; }
+if (st.stampOn && st.view === 'card') {
+pDone[it.id] = true;
+let nP;
+if (st.amber) {
+const skP = []; ITEMS.forEach((x, i) => { if (st.skipped[x.id] && i !== st.cur) skP.push(i); });
+if (skP.length) nP = skP.find(i => i > st.cur) ?? skP[0];
+else { const b = st.amberBack; nP = (b !== null && b !== undefined) ? (this.isOpen(b, pDone, st.skipped) ? b : this.nextOpen(b, pDone, st.skipped)) : -1; }
+} else nP = this.nextOpen(st.cur, pDone, st.skipped);
+if (nP >= 0 && nP !== st.cur) curP = nP;
+}
 const isDoneP = x => !!pDone[x.id];
 const pipBg = x => isDoneP(x) ? '#1f6f3f' : (isSkip(x) ? '#f59e0b' : 'transparent');
 const phases = PH.map((name, p) => {
