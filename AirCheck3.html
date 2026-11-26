@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirCheck · v3.01.026 · built by eligrt
+     AirCheck · v3.01.027 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -35,7 +35,8 @@ if(force){['aircheck_rd_v1'].forEach(function(n){r.call(localStorage,P+n);});try
 <script>
 /* Single source of truth for app identity. Footers, share texts, exports and Firebase appVersion all read these. */
 const APP_NAME='AirCheck';
-const APP_VERSION='v3.01.026';
+const APP_VERSION='v3.01.027';
+/* v3.01.027: last-light item (HE-053, EN-053) link now points to timeanddate.com/astronomy/israel */
 /* v3.01.026: progress bar plane preview while ticking a skipped item now goes straight to the next skipped item instead of flashing to the last completed one */
 /* v3.01.025: unselecting a whole phase (hold on the phase name) now makes its items plain open items, not skipped, so the phase is redone from its first item and the phase-completed card appears only after the last one */
 /* v3.01.024: checklist screen only: footer removed; the navy banner shows 'built by eligrt · version' under the name (always English) and tapping the app icon reloads. Settings keeps its Reload row. */
@@ -606,7 +607,7 @@ const CL_DEFAULT_HE=[
 {"defId": "HE-007", "phase": "יום לפני", "group": "תכנון (ניווט ודלק)", "main": "הכנת מפות וציר ניווט", "sub": ""},
 {"defId": "HE-008", "phase": "יום לפני", "group": "תכנון (ניווט ודלק)", "main": "רישום כל תדרי הרדיו הנדרשים לנתיב", "sub": ""},
 {"defId": "HE-009", "phase": "יום לפני", "group": "תכנון (ניווט ודלק)", "main": "חשב כמות דלק נדרשת לטיסה", "sub": "בתוספת '45 (הסעה '15 + ספייר '30)"},
-{"defId": "HE-053", "phase": "יום לפני", "group": "תכנון (ניווט ודלק)", "main": "ודא שעת חושך אחרונה", "sub": "End of Evening Civil Twilight", "url": "https://www.timeanddate.com/astronomy/", "urlLabel": "Sunrise, Sunset"},
+{"defId": "HE-053", "phase": "יום לפני", "group": "תכנון (ניווט ודלק)", "main": "ודא שעת חושך אחרונה", "sub": "End of Evening Civil Twilight", "url": "https://www.timeanddate.com/astronomy/israel", "urlLabel": "Sunrise, Sunset"},
 {"defId": "HE-010", "phase": "יום לפני", "group": "מנהלות", "main": "ודא מטוס משוריין / מוזמן לטיסה", "sub": "", "url": "https://calendar.google.com/calendar", "urlLabel": "Google Calendar"},
 {"defId": "HE-011", "phase": "יום לפני", "group": "מנהלות", "main": "תאום נחיתה בשדה יעד / עצירה (אם נדרש)", "sub": ""},
 {"defId": "HE-012", "phase": "יום לפני", "group": "בדיקת מז\"א", "main": "בדוק TAF בשדה המראה ושדה נחיתה", "sub": "", "url": "https://ims.gov.il/he/aviation", "urlLabel": "IMS.GOV.IL"},
@@ -662,7 +663,7 @@ const CL_DEFAULT_EN=[
 {"defId": "EN-007", "phase": "Day before", "group": "Planning (navigation and fuel)", "main": "Prepare navigation charts and route", "sub": ""},
 {"defId": "EN-008", "phase": "Day before", "group": "Planning (navigation and fuel)", "main": "Write down all radio frequencies needed for the route", "sub": ""},
 {"defId": "EN-009", "phase": "Day before", "group": "Planning (navigation and fuel)", "main": "Calculate required fuel for the flight", "sub": "Plus 45 min (taxi 15 + reserve 30)"},
-{"defId": "EN-053", "phase": "Day before", "group": "Planning (navigation and fuel)", "main": "Confirm last light", "sub": "End of Evening Civil Twilight", "url": "https://www.timeanddate.com/astronomy/", "urlLabel": "Sunrise, Sunset"},
+{"defId": "EN-053", "phase": "Day before", "group": "Planning (navigation and fuel)", "main": "Confirm last light", "sub": "End of Evening Civil Twilight", "url": "https://www.timeanddate.com/astronomy/israel", "urlLabel": "Sunrise, Sunset"},
 {"defId": "EN-010", "phase": "Day before", "group": "Administration", "main": "Confirm aircraft is booked for the flight", "sub": "", "url": "https://calendar.google.com/calendar", "urlLabel": "Google Calendar"},
 {"defId": "EN-011", "phase": "Day before", "group": "Administration", "main": "Coordinate landing at destination / stopover airfield (if required)", "sub": ""},
 {"defId": "EN-012", "phase": "Day before", "group": "Weather check", "main": "Check TAF for departure and landing airfields", "sub": "", "url": "https://ims.gov.il/en/aviation", "urlLabel": "IMS.GOV.IL"},
